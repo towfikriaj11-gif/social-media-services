@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5b50a6"><title>Social Media Services — Admin</title>
+<style>
+:root{--p:#5b50a6;--p2:#8060df;--bg:#f2f3f8;--ink:#25243e;--muted:#77788c;--line:#e8e8f0;--green:#13845f;--red:#c34b5b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}
+header{background:#fff;border-bottom:1px solid var(--line);padding:16px 20px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:19px;font-weight:900;color:var(--p)}.wrap{max-width:1050px;margin:26px auto;padding:0 16px}.login,.panel,.stat{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 5px 18px #24233d08}.login{max-width:430px;margin:70px auto}.login h1{margin-top:0}.muted,.hint{color:var(--muted);font-size:13px}.field{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fafaff;margin:7px 0 14px;outline:none}.btn{border:0;border-radius:12px;padding:12px 16px;background:var(--p);color:white;font-weight:800}.btn.secondary{background:#f0eff9;color:var(--p)}.btn.reject{background:#fff0f1;color:var(--red)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat b{display:block;font-size:24px;margin-top:7px}.panel{margin:15px 0}.panel h2{margin:0 0 14px;font-size:19px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{border:0;background:#f0eff9;color:var(--p);padding:10px 15px;border-radius:11px;font-weight:800}.tab.active{background:var(--p);color:white}.request{border:1px solid var(--line);border-radius:14px;padding:15px;margin:10px 0;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}.actions{display:flex;gap:8px}.tag{font-size:12px;padding:5px 9px;border-radius:30px;background:#fff5df;color:#916414;font-weight:800}.hidden{display:none!important}.warning{padding:13px;background:#fff7e7;border:1px solid #f4e3b8;border-radius:12px;color:#75571c;line-height:1.5;font-size:13px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-weight:700;font-size:14px}
+@media(max-width:650px){.stats{grid-template-columns:1fr}.row{grid-template-columns:1fr}.request{align-items:flex-start}}
+</style></head>
+<body>
+<header><div class="brand">✦ Social Media Services / Admin</div><button id="logout" class="btn secondary hidden">Log out</button></header>
+<main class="wrap">
+<section id="login" class="login"><h1>Admin Login</h1><p class="muted">Admin access is restricted. Connect an authentication backend before using this panel for real customers.</p>
+<label>Admin email</label><input id="email" class="field" type="email" placeholder="Your admin Gmail">
+<label>Admin password</label><input id="password" class="field" type="password" placeholder="Password">
+<button id="signIn" class="btn" style="width:100%">Sign in</button><p id="loginMsg" class="hint"></p>
+<div class="warning" style="margin-top:14px">Demo screen only: this standalone file does not securely authenticate anyone. Do not put a real password here. A Firebase/server login and admin-role rule must be configured before publishing.</div></section>
+<section id="dashboard" class="hidden">
+<h1>Admin Dashboard</h1><p class="muted">Review payment requests and manage the service catalog.</p>
+<div class="stats"><div class="stat">Pending payments<b id="pendingCount">0</b></div><div class="stat">Approved payments<b id="approvedCount">0</b></div><div class="stat">Orders<b id="ordersCount">0</b></div></div>
+<div class="panel"><div class="tabs"><button class="tab active" data-view="payments">Payment Verification</button><button class="tab" data-view="services">Services & Pricing</button><button class="tab" data-view="customers">Customers</button></div></div>
+<section id="payments" class="panel"><h2>Payment Requests</h2><div class="warning">Customer requests will appear here only after the customer website and this admin panel are connected to the same secure database. Approve only after checking the transaction in the official bKash/Nagad channel.</div><div id="requests"><p class="muted">No live payment requests connected.</p></div></section>
+<section id="services" class="panel hidden"><h2>Service Catalog</h2><p class="muted">Manage service names, prices and availability after backend connection.</p><div class="row"><div><label>Platform</label><select class="field"><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Telegram</option><option>Other</option></select></div><div><label>Service name</label><input class="field" placeholder="e.g. Video views"></div><div><label>Price per 1,000 (BDT)</label><input class="field" type="number" placeholder="0.00"></div><div><label>Status</label><select class="field"><option>Active</option><option>Paused</option></select></div></div><button class="btn" onclick="alert('Connect the database to save service changes.')">Save service (backend required)</button></section>
+<section id="customers" class="panel hidden"><h2>Customers</h2><p class="muted">Customer accounts and balances will show after Gmail authentication and database connection.</p></section>
+<div class="warning">Important: this is an admin interface prototype, not a live control panel. Login, customer data, payment verification, approvals and balance updates require server-side authentication, database rules and payment checks. Never rely on browser-only passwords or local storage for admin security.</div>
+</section></main>
+<script>
+const $=id=>document.getElementById(id);
+$('signIn').onclick=()=>{$('loginMsg').textContent='No secure admin authentication is configured yet. Connect Firebase Authentication and set your Gmail as the only admin before enabling login.'};
+$('logout').onclick=()=>{$('dashboard').classList.add('hidden');$('login').classList.remove('hidden');$('logout').classList.add('hidden')};
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));['payments','services','customers'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.view))});
+</script></body></html>
