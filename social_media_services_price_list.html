@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Media Services | Price List</title>
+<style>
+:root{--bg:#081226;--panel:#111e38;--panel2:#172746;--text:#f4f7ff;--muted:#b8c5df;--accent:#36e0b1;--blue:#5b8cff;--border:#2a3b5d}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:linear-gradient(145deg,#07101f,#101b36 60%,#07101f);color:var(--text)}
+header{padding:28px 16px 20px;text-align:center;background:radial-gradient(ellipse at top,#263e73 0%,transparent 70%)}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--blue));font-size:27px;font-weight:900;color:#071226}
+h1{margin:14px 0 6px;font-size:clamp(24px,6vw,36px)}.sub{color:var(--muted);margin:0}
+.notice{max-width:900px;margin:18px auto;padding:14px 16px;border:1px solid #f4b942;background:#352a14;color:#ffdf91;border-radius:14px;line-height:1.6}
+.container{max-width:1000px;margin:auto;padding:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{border:1px solid var(--border);background:var(--panel);color:var(--text);padding:10px 14px;border-radius:999px;cursor:pointer}.tab.active{background:var(--accent);color:#062016;border-color:var(--accent);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--border);border-radius:18px;padding:17px;box-shadow:0 8px 22px #0002}
+.cardtop{display:flex;align-items:center;gap:12px}.emoji{width:44px;height:44px;border-radius:13px;background:#263b60;display:grid;place-items:center;font-size:23px}
+.card h3{margin:0;font-size:17px}.unit{color:var(--muted);font-size:13px;margin-top:3px}.price{font-size:23px;font-weight:900;color:var(--accent);margin:15px 0}
+.card label{font-size:13px;color:var(--muted)}input{width:100%;margin-top:6px;padding:11px;border:1px solid var(--border);border-radius:10px;background:#09152a;color:white;font-size:16px}
+.total{font-size:14px;margin-top:9px;color:#dce6ff}.total strong{color:#fff;font-size:18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.btn{display:inline-block;text-decoration:none;text-align:center;padding:13px 18px;border-radius:12px;font-weight:800;border:0;cursor:pointer}.wa{background:#20c875;color:#062515}.secondary{background:#263957;color:white}
+.support{background:linear-gradient(135deg,#0d513b,#123a52);border:1px solid #2b8064;border-radius:18px;padding:20px;text-align:center;margin-top:24px}.support h2{margin:0 0 8px}.support p{color:#d4f5e5}.support a{color:white;font-weight:900;font-size:20px}
+footer{text-align:center;color:var(--muted);padding:25px 12px;font-size:13px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">S</div>
+  <h1>Social Media Services</h1>
+  <p class="sub">সোশ্যাল মিডিয়া সার্ভিস • আমাদের সার্ভিস ও মূল্য তালিকা</p>
+</header>
+<div class="notice"><strong>📢 জরুরি নোটিশ:</strong> বর্তমানে সার্ভারে অতিরিক্ত কাজের চাপ থাকার কারণে কিছু অর্ডার সম্পন্ন হতে ২–৩ দিন পর্যন্ত সময় লাগতে পারে। অনুগ্রহ করে ধৈর্য ধরে অপেক্ষা করুন। একই অর্ডার বারবার করবেন না।</div>
+<main class="container">
+  <h2>💎 সার্ভিস প্রাইস লিস্ট</h2>
+  <p class="sub">অর্ডারের পরিমাণ লিখুন, নিচে মোট দাম স্বয়ংক্রিয়ভাবে হিসাব হবে।</p>
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-cat="all">সব সার্ভিস</button>
+    <button class="tab" data-cat="Facebook">Facebook</button>
+    <button class="tab" data-cat="TikTok">TikTok</button>
+    <button class="tab" data-cat="YouTube">YouTube</button>
+    <button class="tab" data-cat="Instagram">Instagram</button>
+  </div>
+  <div class="grid" id="services"></div>
+  <div class="actions">
+    <a class="btn wa" href="https://wa.me/8801920691993?text=আসসালামু%20আলাইকুম%2C%20আমি%20Social%20Media%20Services%20থেকে%20অর্ডার%20করতে%20চাই।" target="_blank" rel="noopener">WhatsApp-এ অর্ডার / যোগাযোগ</a>
+    <button class="btn secondary" onclick="resetOrders()">পরিমাণ রিসেট</button>
+  </div>
+  <section class="support">
+    <h2>☎️ Customer Support</h2>
+    <p>যেকোনো সমস্যা বা সহযোগিতার জন্য WhatsApp-এ যোগাযোগ করুন</p>
+    <a href="https://wa.me/8801920691993" target="_blank" rel="noopener">01920691993</a>
+  </section>
+</main>
+<footer>Social Media Services • মূল্য তালিকা প্রদর্শন পৃষ্ঠা<br>সার্ভিস ও ডেলিভারির সময় অর্ডারের আগে নিশ্চিত করে নিন।</footer>
+<script>
+const services = [
+ {cat:"Facebook",name:"Facebook Followers",emoji:"👥",unit:"প্রতি ১০০০",price:150},
+ {cat:"Facebook",name:"Facebook Page Followers",emoji:"📄",unit:"প্রতি ১০০০",price:140},
+ {cat:"Facebook",name:"Facebook Likes / Reactions",emoji:"👍",unit:"প্রতি ১০০০",price:50},
+ {cat:"Facebook",name:"Facebook Monetization",emoji:"💰",unit:"মনিটাইজেশন সার্ভিস",price:3000,fixed:true},
+ {cat:"Facebook",name:"Facebook Views",emoji:"▶️",unit:"প্রতি ১০০০",price:30},
+ {cat:"TikTok",name:"TikTok Followers",emoji:"🎵",unit:"প্রতি ১০০০",price:300},
+ {cat:"TikTok",name:"TikTok Likes",emoji:"❤️",unit:"প্রতি ১০০০",price:350},
+ {cat:"YouTube",name:"YouTube Subscribers",emoji:"🔔",unit:"প্রতি ১০০০",price:2000},
+ {cat:"YouTube",name:"YouTube Views",emoji:"▶️",unit:"প্রতি ১০০০",price:80},
+ {cat:"YouTube",name:"YouTube Monetization",emoji:"💰",unit:"মনিটাইজেশন সার্ভিস",price:7500,fixed:true},
+ {cat:"YouTube",name:"YouTube Watch Time",emoji:"⏱️",unit:"৪০০০ ঘণ্টা",price:3500,fixed:true},
+ {cat:"Instagram",name:"Instagram Followers",emoji:"📸",unit:"প্রতি ১০০০",price:500},
+ {cat:"Instagram",name:"Instagram Views",emoji:"👁️",unit:"প্রতি ১০০০",price:20}
+];
+const root=document.getElementById("services");
+function taka(n){return "৳"+Math.round(n).toLocaleString("en-US")}
+function render(cat="all"){
+ root.innerHTML="";
+ services.filter(s=>cat==="all"||s.cat===cat).forEach((s,i)=>{
+  const id="qty"+services.indexOf(s);
+  const card=document.createElement("article");card.className="card";
+  card.innerHTML=`<div class="cardtop"><div class="emoji">${s.emoji}</div><div><h3>${s.name}</h3><div class="unit">${s.unit}</div></div></div>
+  <div class="price">${taka(s.price)}${s.fixed?"":" <small style='font-size:13px;color:#b8c5df'>/ ১০০০</small>"}</div>
+  <label>${s.fixed?"প্যাকেজ নিতে সংখ্যা লিখুন":"পরিমাণ (প্রতি ১০০০ হিসাবে)"}
+  <input id="${id}" type="number" min="${s.fixed?0:1000}" step="${s.fixed?1:1000}" value="0" placeholder="পরিমাণ লিখুন" oninput="calc(${services.indexOf(s)},${s.price},${!!s.fixed})"></label>
+  <div class="total">মোট দাম: <strong id="total${services.indexOf(s)}">৳0</strong></div>`;
+  root.appendChild(card);
+ });
+}
+function calc(i,p,fixed){let q=Number(document.getElementById("qty"+i).value)||0;let total=fixed?q*p:(q/1000)*p;document.getElementById("total"+i).textContent=taka(total)}
+function resetOrders(){services.forEach((s,i)=>{let el=document.getElementById("qty"+i);if(el){el.value=0;calc(i,s.price,!!s.fixed)}})}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");render(b.dataset.cat)}));
+render();
+</script>
+</body>
+</html>
