@@ -2,309 +2,394 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Social Media Services</title>
 <style>
-:root{--p:#5B3DF5;--p2:#8B3DF5;--bg:#EEF1F8;--ink:#24233b;--muted:#77768b}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
-.app{max-width:600px;margin:auto;min-height:100vh;padding-bottom:85px}
-header{background:linear-gradient(120deg,var(--p),var(--p2));color:white;padding:20px 17px 24px;border-radius:0 0 25px 25px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:21px;font-weight:800}.logo span{color:#ffe36b}
-button{border:0;border-radius:12px;padding:12px 15px;background:var(--p);color:white;font-weight:bold;cursor:pointer}
-button.white{background:white;color:var(--p)}
-button.soft{background:#eeeaff;color:var(--p)}
-nav{display:flex;gap:7px;overflow-x:auto;padding:12px 10px}
-nav button{white-space:nowrap;padding:10px 13px;font-size:13px}
-main{padding:5px 13px}
-.page{display:none}.page.active{display:block}
-.card{background:white;border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 5px 18px #29205b0c}
-.hero{background:linear-gradient(125deg,var(--p),var(--p2));color:white}
-.hero h2{margin:0 0 8px}.hero p{font-size:14px;line-height:1.6}
-.actions{display:flex;gap:9px;flex-wrap:wrap}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:white;border-radius:15px;padding:14px}
-.stat small{color:var(--muted)}.stat b{display:block;margin-top:8px;font-size:19px}
-h3{font-size:17px;margin:0 0 14px}
-.platforms{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.platform{background:#f2efff;color:var(--p);text-align:left;padding:16px}
-.platform.active{background:var(--p);color:white}
-input,select,textarea{width:100%;padding:13px;border:1px solid #e4e2ed;border-radius:11px;margin:7px 0 13px;font-size:15px;background:white}
+body{margin:0;background:#EEF1F8;color:#20233b;font-family:Arial,sans-serif}
+.app{max-width:600px;margin:auto;min-height:100vh;background:#EEF1F8}
+header{background:linear-gradient(120deg,#5B3DF5,#8B3DF5);color:white;padding:20px 16px 18px;border-radius:0 0 22px 22px}
+.brand{font-size:23px;font-weight:900}
+.brand span{color:#FFD76A}
+.top{display:flex;justify-content:space-between;align-items:center}
+.login-btn{background:white;color:#6843ed;border-radius:30px;padding:10px 18px}
+#authBar{font-size:12px;margin:12px 0}
+nav{display:flex;gap:7px;overflow-x:auto;padding:5px 0}
+nav button{flex-shrink:0;background:#ffffff30;color:white;border:1px solid #ffffff30;padding:10px 13px}
+nav button.active{background:white;color:#6843ed}
+button{border:0;border-radius:11px;padding:12px 15px;background:#7045f5;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+main{padding:14px}
+section{display:none}
+section.active{display:block}
+.card{background:white;padding:17px;border-radius:18px;margin-bottom:13px;box-shadow:0 5px 20px #26365c0c;border:1px solid #edf0f7}
+.hero{background:linear-gradient(120deg,#5B3DF5,#8B3DF5);color:white;border:0;padding:23px}
+.hero h1{font-size:26px;margin:5px 0 10px}
+.hero p{line-height:1.6;font-size:14px}
+.white{background:white;color:#6741ed}
+.outline{background:#ffffff18;border:1px solid white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{font-size:13px;color:#777}
+.stat b{display:block;font-size:21px;color:#6544ed;margin-top:8px}
+.platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.platform{background:white;border:2px solid #edf0f7;border-radius:13px;padding:14px 3px;text-align:center;font-size:12px;cursor:pointer}
+.platform.selected{border-color:#7045f5;background:#efeaff;color:#6843ed}
+input,select{width:100%;padding:14px;margin:7px 0 13px;border:1px solid #dfe3ed;border-radius:11px;background:white;font-size:14px}
 label{font-size:13px;font-weight:bold}
-.tabs{display:flex;gap:8px;margin-bottom:15px}
-.tabs button{flex:1}
-.service-list{height:300px;overflow:auto;border:1px solid #e7e4f0;border-radius:12px;padding:7px}
-.service{padding:12px;border:1px solid #e8e5f0;border-radius:11px;margin:6px 0;cursor:pointer}
-.service.active{background:var(--p);color:white}
-.service small{display:block;margin-top:6px;opacity:.8}
-.notice{background:#fff4c9;padding:13px;border-radius:12px;font-size:13px;line-height:1.7;margin:12px 0}
-.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.quick button{background:#eeeaff;color:var(--p)}
-.full{width:100%;padding:15px;font-size:15px}
-.price{font-size:22px;font-weight:800;color:var(--p)}
-.item{padding:12px;border:1px solid #eee;border-radius:11px;margin:9px 0;line-height:1.7;overflow-wrap:anywhere}
-.muted{font-size:13px;color:var(--muted)}
-.hidden{display:none}
-.support{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:min(570px,calc(100% - 28px));text-align:center;background:#16a56b;color:white;text-decoration:none;padding:15px;border-radius:16px;font-weight:bold;box-shadow:0 5px 20px #0002}
-footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
+h2{font-size:19px}
+h3{font-size:15px}
+.price{color:#7045f5;font-weight:bold;font-size:22px}
+.full{width:100%;margin:5px 0}
+.light{background:#efeaff;color:#6843ed}
+.muted{font-size:12px;color:#777;line-height:1.6}
+.result{background:#f5f2ff;padding:14px;border-radius:12px}
+.item{padding:12px 0;border-bottom:1px solid #eee;font-size:13px;line-height:1.8}
+.status{color:#a36a00;font-weight:bold}
+footer{text-align:center;color:#888;padding:25px;font-size:12px}
+a{color:inherit}
+@media(max-width:380px){.brand{font-size:20px}.platforms{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
- <div class="logo">⭐ Social<span>Panel</span></div>
- <button class="white" onclick="openPage('login')">Login</button>
+ <div class="top">
+  <div class="brand">⭐ Social<span>Panel</span></div>
+  <button class="login-btn" onclick="show('auth')">Login</button>
+ </div>
+ <div id="authBar">Not Logged In</div>
+ <nav id="nav">
+  <button class="active" onclick="show('home',this)">Home</button>
+  <button onclick="show('order',this)">New Order</button>
+  <button onclick="show('funds',this)">Add Funds</button>
+  <button onclick="show('dashboard',this)">Dashboard</button>
+  <button onclick="show('admin',this)">Admin</button>
+  <button onclick="show('auth',this)">Login</button>
+ </nav>
 </header>
-
-<nav>
- <button onclick="openPage('home')">Home</button>
- <button onclick="openPage('order')">New Order</button>
- <button onclick="openPage('funds')">Add Funds</button>
- <button onclick="openPage('dashboard')">Dashboard</button>
- <button onclick="openPage('admin')">Admin</button>
- <button onclick="openPage('login')">Login</button>
-</nav>
-
 <main>
-<section id="home" class="page active">
+<section id="home" class="active">
  <div class="card hero">
-  <h2 id="welcome">Hi, Guest 👋</h2>
-  <b>Welcome to Social Media Services</b>
-  <p>Pick a platform, choose a service and place your order in seconds.</p>
-  <div class="actions">
-   <button class="white" onclick="openPage('funds')">💳 Add Funds</button>
-   <button class="white" onclick="openPage('orders')">☰ My Orders</button>
-  </div>
+  <h1>Hi, <span id="guestName">Guest</span> 👋</h1>
+  <p>Welcome to Social Media Services. Your digital marketing support platform.</p>
+  <button class="white" onclick="show('funds')">💳 Add Funds</button>
+  <button class="outline" onclick="show('dashboard')">☰ My Orders</button>
  </div>
- <div class="stats">
-  <div class="stat"><small>Username</small><b id="statUser">Guest</b></div>
-  <div class="stat"><small>Balance</small><b id="statBalance">৳ 0</b></div>
-  <div class="stat"><small>Total Spend</small><b id="statSpend">৳ 0</b></div>
-  <div class="stat"><small>Your Orders</small><b id="statOrders">0</b></div>
+ <div class="grid">
+  <div class="card stat">👤 Username<b id="homeUser">Guest</b></div>
+  <div class="card stat">💰 Balance<b>৳ 0</b></div>
+  <div class="card stat">💸 Total Spend<b>৳ 0</b></div>
+  <div class="card stat">📦 Your Orders<b id="homeOrders">0</b></div>
  </div>
- <div class="card">
-  <h3>📂 Choose Platform</h3>
-  <div class="platforms" id="platformGrid"></div>
+ <h2>📂 Choose Platform</h2>
+ <div class="card platforms">
+  <div class="platform selected" onclick="pick('All',this)">⊞<br>All</div>
+  <div class="platform" onclick="pick('Facebook',this)">🔵<br>Facebook</div>
+  <div class="platform" onclick="pick('Instagram',this)">📸<br>Instagram</div>
+  <div class="platform" onclick="pick('TikTok',this)">🎵<br>TikTok</div>
+  <div class="platform" onclick="pick('YouTube',this)">▶️<br>YouTube</div>
+  <div class="platform" onclick="pick('Telegram',this)">✈️<br>Telegram</div>
+  <div class="platform" onclick="pick('Twitter',this)">𝕏<br>Twitter</div>
  </div>
- <button class="full" onclick="openPage('order')">🛒 New Order</button>
- <button class="full" style="margin-top:9px" onclick="openPage('funds')">💳 Add Funds</button>
+ <button class="full" onclick="show('order')">🛒 New Order</button>
+ <button class="full light" onclick="show('funds')">💳 Add Funds</button>
 </section>
 
-<section id="login" class="page">
+<section id="auth">
  <div class="card">
-  <h3>🔐 Login / Register</h3>
-  <label>Email</label><input id="email" type="email" placeholder="Your email">
-  <label>Password</label><input id="password" type="password" placeholder="Password">
+  <h2>Welcome Back 👋</h2>
+  <p class="muted">Google অথবা Gmail দিয়ে Login করুন।</p>
+  <button class="full" onclick="googleLogin()">🌐 Continue with Google</button>
+  <hr>
+  <h3>Create Account</h3>
+  <input id="regName" placeholder="আপনার নাম">
+  <input id="regEmail" type="email" placeholder="Gmail Address">
+  <input id="regPass" type="password" placeholder="Password (৬ অক্ষর বা বেশি)">
   <button class="full" onclick="register()">Create Account</button>
-  <button class="full soft" style="margin-top:8px" onclick="login()">Login</button>
-  <p id="loginMsg" class="muted"></p>
-  <button class="soft" onclick="logout()">Logout</button>
+  <hr>
+  <h3>Already have an account?</h3>
+  <input id="email" type="email" placeholder="Gmail Address">
+  <input id="pass" type="password" placeholder="Password">
+  <button class="full" onclick="emailLogin()">Login</button>
+  <p id="authMsg" class="muted"></p>
  </div>
 </section>
 
-<section id="order" class="page">
+<section id="order">
  <div class="card">
-  <div class="tabs">
-   <button>New Order</button><button class="soft" onclick="openPage('funds')">Add Funds</button>
-  </div>
-  <h3>🛒 New Order</h3>
+  <h2>🛒 New Order</h2>
   <input id="search" placeholder="🔍 Search Services..." oninput="renderServices()">
-  <label>Category</label>
-  <select id="category" onchange="renderServices()">
+  <label>Platform</label>
+  <select id="platform" onchange="renderServices()">
    <option>All</option><option>Facebook</option><option>Instagram</option>
    <option>TikTok</option><option>YouTube</option><option>Telegram</option><option>Twitter</option>
   </select>
-  <label>Choose Service</label>
-  <div class="service-list" id="serviceList"></div>
-  <label>Link</label><input id="link" placeholder="Enter page or project link">
-  <label>Details</label><textarea id="details" rows="3" placeholder="কাজের বিবরণ"></textarea>
-  <label>Quantity</label><input id="quantity" type="number" min="1" value="1" oninput="calculate()">
-  <p>Charge</p><div class="price" id="charge">৳0</div>
-  <button class="full" onclick="submitOrder()">✈️ Submit Order</button>
-  <p class="muted">⚡ Clear scope | 🛡️ Secure | 🎧 Support</p>
+  <label>Category / Service</label>
+  <select id="service" onchange="calculate()"></select>
+  <p class="muted" id="serviceRate">Rate: —</p>
+  <label>Target Link</label>
+  <input id="target" placeholder="আপনার Page / Profile / Video Link">
+  <label>Quantity</label>
+  <input id="quantity" type="number" min="1" value="1000" oninput="calculate()">
+  <div class="result">
+   <div class="muted">Estimated Total</div>
+   <div class="price" id="total">৳0</div>
+  </div>
+  <p class="muted">প্রতি ১০০০ সার্ভিসের নির্ধারিত মূল্য অনুযায়ী মোট মূল্য হিসাব হবে।</p>
+  <button class="full" onclick="placeOrder()">Submit Order</button>
  </div>
 </section>
 
-<section id="funds" class="page">
+<section id="funds">
  <div class="card">
-  <h3>💰 Add Funds</h3>
+  <h2>💳 Add Funds</h2>
+  <p class="muted">Minimum Deposit: ৳50</p>
+  <div class="result">
+   <b>bKash / Nagad</b><br>
+   Payment Number: 01920691993
+  </div>
+  <label>Amount (BDT)</label>
+  <input id="amount" type="number" min="50" placeholder="Enter Amount">
   <label>Payment Method</label>
-  <select id="method">
-   <option>bKash</option><option>Nagad</option><option>Rocket</option>
-   <option>Binance Pay</option><option>Bank</option><option>Bangla QR</option>
-  </select>
-  <div class="notice">ফান্ড যোগ করুন, রেট: $1 = 130 টাকা | সর্বনিম্ন: $0.2 = 26 BDT</div>
-  <label>Quick Amount</label>
-  <div class="quick">
-   <button onclick="setAmount(50)">50</button><button onclick="setAmount(100)">100</button>
-   <button onclick="setAmount(200)">200</button><button onclick="setAmount(300)">300</button>
-   <button onclick="setAmount(500)">500</button><button onclick="setAmount(1000)">1000</button>
-  </div>
-  <label>Amount BDT</label><input id="amount" type="number" min="50" placeholder="Amount">
-  <label>Payment Number</label><input id="payNumber" placeholder="Sender number">
-  <p class="muted">bKash / Nagad / Rocket: 01920691993</p>
-  <label>Transaction ID</label><input id="trx" placeholder="Transaction ID">
-  <button class="full" onclick="addFunds()">Add Funds</button>
+  <select id="method"><option>bKash</option><option>Nagad</option></select>
+  <label>Sender Number</label>
+  <input id="phone" placeholder="01XXXXXXXXX">
+  <label>Transaction ID</label>
+  <input id="trx" placeholder="Enter TrxID">
+  <button class="full" onclick="deposit()">Submit Deposit</button>
+  <p class="muted">Payment যাচাই করার পর Admin আপনার Deposit অনুমোদন করবেন।</p>
  </div>
 </section>
 
-<section id="dashboard" class="page">
+<section id="dashboard">
  <div class="card">
-  <h3>👤 Dashboard</h3>
-  <p id="profileEmail">Guest</p>
-  <p>Balance: <b id="dashBalance">৳0</b></p>
-  <p>Total Spend: <b id="dashSpend">৳0</b></p>
+  <h2>👤 My Dashboard</h2>
+  <p id="profile">Login করুন</p>
+  <button class="light" onclick="logout()">Logout</button>
+  <h3>My Orders</h3><div id="myOrders">কোনো অর্ডার নেই</div>
+  <h3>My Deposits</h3><div id="myDeposits">কোনো Deposit নেই</div>
  </div>
- <div class="card"><h3>My Orders</h3><div id="myOrders"></div></div>
- <div class="card"><h3>My Deposits</h3><div id="myDeposits"></div></div>
 </section>
 
-<section id="orders" class="page">
- <div class="card"><h3>📋 My Orders</h3><div id="ordersList"></div></div>
-</section>
-
-<section id="admin" class="page">
+<section id="admin">
  <div class="card">
-  <h3>⚙️ Admin Panel</h3>
-  <p id="adminStatus">Admin Login Required</p>
-  <div class="stats">
-   <div class="stat">Users<b id="usersCount">0</b></div>
-   <div class="stat">Orders<b id="ordersCount">0</b></div>
-   <div class="stat">Deposits<b id="depositsCount">0</b></div>
+  <h2>⚙️ Admin Dashboard</h2>
+  <p id="adminStatus">Admin Login করুন</p>
+  <div class="grid">
+   <div class="result">Customers <h2 id="usersCount">—</h2></div>
+   <div class="result">Orders <h2 id="ordersCount">—</h2></div>
+   <div class="result">Deposits <h2 id="depositsCount">—</h2></div>
   </div>
-  <h3 style="margin-top:17px">All Orders</h3><div id="allOrders"></div>
+  <h3>All Orders</h3><div id="allOrders"></div>
   <h3>All Deposits</h3><div id="allDeposits"></div>
  </div>
 </section>
 </main>
-
-<footer>WhatsApp: 01920691993 | © 2026 Social Media Services</footer>
-<a class="support" href="https://wa.me/8801920691993" target="_blank">💬 Live Support • Online 24/7</a>
+<footer>
+ © 2026 Social Media Services<br>
+ Customer Support<br>
+ <a href="https://wa.me/8801920691993" target="_blank" rel="noopener">WhatsApp: 01920691993</a>
+</footer>
 </div>
 
-<script>
-const platforms=["All","Facebook","Instagram","TikTok","YouTube","Telegram","Twitter","Other"];
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+ getAuth,GoogleAuthProvider,signInWithPopup,
+ createUserWithEmailAndPassword,signInWithEmailAndPassword,
+ onAuthStateChanged,signOut,updateProfile
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+ getFirestore,doc,setDoc,addDoc,collection,
+ query,where,onSnapshot,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyBAGpBc6SnhGhwIfqeMWUhKbiimhEOwwYI",
+ authDomain:"social-media-services-17ba7.firebaseapp.com",
+ projectId:"social-media-services-17ba7",
+ storageBucket:"social-media-services-17ba7.firebasestorage.app",
+ messagingSenderId:"617146123528",
+ appId:"1:617146123528:web:204b46af630a730ebb98bd",
+ measurementId:"G-KR1JYL5LYS"
+};
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app),db=getFirestore(app);
+const provider=new GoogleAuthProvider();
+const ADMIN_EMAIL="towfikriaj11@gmail.com";
+
 const services=[
-{p:"Facebook",n:"Facebook Page Setup",d:"Create and configure a professional Facebook page",price:500},
-{p:"Facebook",n:"Facebook Content Design",d:"Design original branded content for your page",price:300},
-{p:"Facebook",n:"Facebook Ads Campaign Setup",d:"Set up an official advertising campaign",price:1000},
-{p:"Facebook",n:"Facebook Page Management",d:"Page management and content scheduling",price:1500},
-{p:"Instagram",n:"Instagram Profile Setup",d:"Professional profile setup and configuration",price:400},
-{p:"Instagram",n:"Instagram Content Design",d:"Original post and story design",price:300},
-{p:"Instagram",n:"Instagram Account Management",d:"Content scheduling and account management",price:1200},
-{p:"TikTok",n:"TikTok Account Setup",d:"Account setup and profile configuration",price:400},
-{p:"TikTok",n:"TikTok Content Support",d:"Content planning support and consultation",price:500},
-{p:"YouTube",n:"YouTube Channel Setup",d:"Channel setup and configuration",price:800},
-{p:"YouTube",n:"YouTube Channel Audit",d:"Channel review and improvement recommendations",price:700},
-{p:"YouTube",n:"YouTube Policy Consultation",d:"Guidance about channel policies and eligibility",price:500},
-{p:"Telegram",n:"Telegram Channel Setup",d:"Create and configure a Telegram channel",price:400},
-{p:"Telegram",n:"Telegram Channel Administration",d:"Channel settings and admin configuration",price:600},
-{p:"Twitter",n:"Twitter / X Profile Setup",d:"Professional account setup",price:400},
-{p:"Twitter",n:"Twitter / X Account Management",d:"Account organization and content scheduling",price:800},
-{p:"Other",n:"Social Media Consultation",d:"General social media strategy consultation",price:500}
+ {name:"Facebook Followers",platform:"Facebook",price:150},
+ {name:"Facebook Page Followers",platform:"Facebook",price:180},
+ {name:"Facebook Post Likes",platform:"Facebook",price:80},
+ {name:"Facebook Video Views",platform:"Facebook",price:30},
+ {name:"Facebook Reels Views",platform:"Facebook",price:35},
+ {name:"Instagram Followers",platform:"Instagram",price:180},
+ {name:"Instagram Likes",platform:"Instagram",price:60},
+ {name:"Instagram Reels Views",platform:"Instagram",price:30},
+ {name:"TikTok Followers",platform:"TikTok",price:200},
+ {name:"TikTok Likes",platform:"TikTok",price:70},
+ {name:"TikTok Video Views",platform:"TikTok",price:20},
+ {name:"YouTube Subscribers",platform:"YouTube",price:400},
+ {name:"YouTube Views",platform:"YouTube",price:60},
+ {name:"YouTube Likes",platform:"YouTube",price:80},
+ {name:"Telegram Members",platform:"Telegram",price:180},
+ {name:"Twitter Followers",platform:"Twitter",price:300}
 ];
 
-let selected=-1,user=null,orders=[],deposits=[],balance=0,spend=0;
-const $=id=>document.getElementById(id);
-function openPage(id){
- document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
- $(id).classList.add("active");
- if(id==="dashboard"){renderOrders();renderDeposits()}
- if(id==="orders")renderOrders();
+let user=null,unsubOrders=null,unsubDeposits=null;
+const money=n=>"৳"+Number(n||0).toLocaleString("en-US",{maximumFractionDigits:2});
+const rateText=n=>"৳"+Number(n).toLocaleString("en-US")+" / 1000";
+
+window.show=(id,btn)=>{
+ document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ if(id==="dashboard")loadHistory();
  if(id==="admin")loadAdmin();
+};
+window.pick=(p,el)=>{
+ document.getElementById("platform").value=p;
+ document.querySelectorAll(".platform").forEach(x=>x.classList.remove("selected"));
+ el.classList.add("selected");
+ show("order");
+ renderServices();
+};
+
+async function saveUser(u){
+ await setDoc(doc(db,"users",u.uid),{
+  uid:u.uid,name:u.displayName||"",email:u.email||"",createdAt:serverTimestamp()
+ },{merge:true});
 }
-function renderPlatforms(){
- $("platformGrid").innerHTML=platforms.map(p=>
- `<button class="platform" onclick="choosePlatform('${p}')">${p==="All"?"🌐":"📱"} ${p}</button>`).join("");
-}
-function choosePlatform(p){
- $("category").value=["All","Facebook","Instagram","TikTok","YouTube","Telegram"].includes(p)?p:"All";
- openPage("order");renderServices();
-}
-function renderServices(){
- const cat=$("category").value,term=$("search").value.toLowerCase();
- const list=services.map((s,i)=>({...s,i})).filter(s=>
- (cat==="All"||s.p===cat)&&(s.n+" "+s.d).toLowerCase().includes(term));
- $("serviceList").innerHTML=list.map(s=>`
- <div class="service ${selected===s.i?"active":""}" onclick="selectService(${s.i})">
- <b>${s.n}</b><small>${s.d}</small><small>৳${s.price} / project</small>
- </div>`).join("")||"No services found";
+window.googleLogin=async()=>{
+ try{await signInWithPopup(auth,provider);show("home")}
+ catch(e){alert(e.message)}
+};
+window.register=async()=>{
+ const name=document.getElementById("regName").value.trim();
+ const emailValue=document.getElementById("regEmail").value.trim();
+ const password=document.getElementById("regPass").value;
+ if(!name||!emailValue||password.length<6)return alert("সঠিক তথ্য দিন");
+ try{
+  const r=await createUserWithEmailAndPassword(auth,emailValue,password);
+  await updateProfile(r.user,{displayName:name});
+  await saveUser(r.user);show("home");
+ }catch(e){alert(e.message)}
+};
+window.emailLogin=async()=>{
+ const emailValue=document.getElementById("email").value.trim();
+ const password=document.getElementById("pass").value;
+ try{await signInWithEmailAndPassword(auth,emailValue,password);show("home")}
+ catch(e){alert(e.message)}
+};
+window.logout=()=>signOut(auth);
+
+onAuthStateChanged(auth,async u=>{
+ user=u;
+ document.getElementById("authBar").textContent=u?"Logged in: "+u.email:"Not Logged In";
+ document.getElementById("guestName").textContent=u?.displayName||"Guest";
+ document.getElementById("homeUser").textContent=u?.displayName||"Guest";
+ document.getElementById("profile").textContent=u?u.email:"Login করুন";
+ if(u){try{await saveUser(u)}catch(e){console.error(e)}}
+});
+
+window.renderServices=()=>{
+ const p=document.getElementById("platform").value;
+ const searchValue=document.getElementById("search").value.toLowerCase();
+ const list=services.map((x,i)=>({...x,i})).filter(x=>
+  (p==="All"||x.platform===p)&&x.name.toLowerCase().includes(searchValue)
+ );
+ document.getElementById("service").innerHTML=list.map(x=>
+  `<option value="${x.i}">${x.name} — ${rateText(x.price)}</option>`
+ ).join("");
  calculate();
-}
-function selectService(i){selected=i;renderServices()}
-function calculate(){
- const s=services[selected],q=Number($("quantity").value)||0;
- $("charge").textContent=s?"৳"+(s.price*q).toLocaleString("en-US"):"৳0";
-}
-function setAmount(n){$("amount").value=n}
-function updateUI(){
- $("welcome").textContent=user?"Hi, "+user.split("@")[0]+" 👋":"Hi, Guest 👋";
- $("statUser").textContent=user?user.split("@")[0]:"Guest";
- $("statBalance").textContent="৳ "+balance;
- $("statSpend").textContent="৳ "+spend;
- $("statOrders").textContent=orders.length;
- $("profileEmail").textContent=user||"Guest";
- $("dashBalance").textContent="৳"+balance;
- $("dashSpend").textContent="৳"+spend;
-}
-function getUsers(){return JSON.parse(localStorage.getItem("sms_users")||"{}")}
-function register(){
- const e=$("email").value.trim(),p=$("password").value;
- if(!e||p.length<6)return alert("Email এবং কমপক্ষে ৬ অক্ষরের Password দিন");
- const u=getUsers();if(u[e])return alert("Account already exists");
- u[e]={password:p,balance:0};localStorage.setItem("sms_users",JSON.stringify(u));
- $("loginMsg").textContent="Account created. এখন Login করুন।";
-}
-function login(){
- const e=$("email").value.trim(),p=$("password").value,u=getUsers();
- if(!u[e]||u[e].password!==p)return alert("Email বা Password ভুল");
- user=e;loadData();updateUI();openPage("dashboard");
-}
-function logout(){user=null;orders=[];deposits=[];balance=0;spend=0;updateUI();openPage("home")}
-function loadData(){
- const d=JSON.parse(localStorage.getItem("sms_data_"+user)||"{}");
- orders=d.orders||[];deposits=d.deposits||[];balance=d.balance||0;spend=d.spend||0;
-}
-function saveData(){
- localStorage.setItem("sms_data_"+user,JSON.stringify({orders,deposits,balance,spend}));
- updateUI();
-}
-function submitOrder(){
+};
+window.calculate=()=>{
+ const selected=services[Number(document.getElementById("service").value)];
+ const quantityValue=Number(document.getElementById("quantity").value)||0;
+ document.getElementById("serviceRate").textContent=selected?"Rate: "+rateText(selected.price):"Rate: —";
+ const totalValue=selected?(quantityValue*selected.price/1000):0;
+ document.getElementById("total").textContent=money(totalValue);
+};
+
+window.placeOrder=async()=>{
  if(!user)return alert("আগে Login করুন");
- const s=services[selected],link=$("link").value.trim(),details=$("details").value.trim();
- if(!s||!link||!details)return alert("সার্ভিস, Link ও Details পূরণ করুন");
- const q=Number($("quantity").value)||1;
- orders.unshift({service:s.n,platform:s.p,link,details,quantity:q,price:s.price*q,status:"Pending"});
- saveData();alert("Request submitted");openPage("dashboard");
-}
-function addFunds(){
+ const selected=services[Number(document.getElementById("service").value)];
+ const quantityValue=Number(document.getElementById("quantity").value);
+ const link=document.getElementById("target").value.trim();
+ if(!selected||quantityValue<1||!link)return alert("সার্ভিস, লিংক ও পরিমাণ দিন");
+ const totalValue=quantityValue*selected.price/1000;
+ try{
+  await addDoc(collection(db,"orders"),{
+   uid:user.uid,email:user.email,service:selected.name,platform:selected.platform,
+   quantity:quantityValue,link,price:totalValue,ratePer1000:selected.price,
+   status:"pending",createdAt:serverTimestamp()
+  });
+  alert("Order Request Submitted");
+  document.getElementById("target").value="";
+  show("dashboard");
+ }catch(e){alert(e.message)}
+};
+
+window.deposit=async()=>{
  if(!user)return alert("আগে Login করুন");
- const a=Number($("amount").value);
- if(a<50||!$("payNumber").value.trim()||!$("trx").value.trim())return alert("সঠিক পেমেন্ট তথ্য দিন");
- deposits.unshift({amount:a,method:$("method").value,phone:$("payNumber").value,trx:$("trx").value,status:"Pending"});
- saveData();alert("Deposit request submitted. Verification pending.");
- openPage("dashboard");
+ const amountValue=Number(document.getElementById("amount").value);
+ const phoneValue=document.getElementById("phone").value.trim();
+ const transactionId=document.getElementById("trx").value.trim();
+ if(amountValue<50||!phoneValue||!transactionId)return alert("সঠিক Deposit তথ্য দিন");
+ try{
+  await addDoc(collection(db,"deposits"),{
+   uid:user.uid,email:user.email,amount:amountValue,
+   method:document.getElementById("method").value,phone:phoneValue,
+   transactionId,status:"pending",createdAt:serverTimestamp()
+  });
+  alert("Deposit Request Submitted");
+  show("dashboard");
+ }catch(e){alert(e.message)}
+};
+
+function loadHistory(){
+ if(!user)return;
+ if(unsubOrders)unsubOrders();
+ if(unsubDeposits)unsubDeposits();
+ unsubOrders=onSnapshot(query(collection(db,"orders"),where("uid","==",user.uid)),snap=>{
+  document.getElementById("myOrders").innerHTML=snap.docs.map(d=>{
+   const x=d.data();
+   return `<div class="item">${x.service}<br>Quantity: ${x.quantity}<br>Price: ${money(x.price)}<br>Status: <span class="status">${x.status}</span></div>`;
+  }).join("")||"কোনো অর্ডার নেই";
+  document.getElementById("homeOrders").textContent=snap.size;
+ },e=>document.getElementById("myOrders").textContent=e.message);
+ unsubDeposits=onSnapshot(query(collection(db,"deposits"),where("uid","==",user.uid)),snap=>{
+  document.getElementById("myDeposits").innerHTML=snap.docs.map(d=>{
+   const x=d.data();
+   return `<div class="item">${x.method} — ${money(x.amount)}<br>TrxID: ${x.transactionId}<br>Status: ${x.status}</div>`;
+  }).join("")||"কোনো Deposit নেই";
+ },e=>document.getElementById("myDeposits").textContent=e.message);
 }
-function renderOrders(){
- $("myOrders").innerHTML=$("ordersList").innerHTML=orders.map(o=>
- `<div class="item"><b>${o.service}</b><br>${o.platform}<br>${o.details}<br>Quantity: ${o.quantity}<br>Charge: ৳${o.price}<br>Status: ${o.status}</div>`).join("")||"কোনো অর্ডার নেই";
-}
-function renderDeposits(){
- $("myDeposits").innerHTML=deposits.map(d=>
- `<div class="item">${d.method} — ৳${d.amount}<br>TrxID: ${d.trx}<br>Status: ${d.status}</div>`).join("")||"কোনো Deposit নেই";
-}
+
 function loadAdmin(){
- if(!user||user.toLowerCase()!=="towfikriaj11@gmail.com"){
-  $("adminStatus").textContent="Admin Access Denied";return;
+ if(!user||user.email!==ADMIN_EMAIL){
+  document.getElementById("adminStatus").textContent="Admin Access Denied";return;
  }
- $("adminStatus").textContent="Admin: "+user;
- const all=Object.keys(getUsers());
- $("usersCount").textContent=all.length;
- $("ordersCount").textContent="—";$("depositsCount").textContent="—";
- $("allOrders").textContent="এই প্রোটোটাইপে সব ব্যবহারকারীর অর্ডার সার্ভারে সংরক্ষিত হয় না।";
- $("allDeposits").textContent="এই প্রোটোটাইপে সব ব্যবহারকারীর ডিপোজিট সার্ভারে সংরক্ষিত হয় না।";
+ document.getElementById("adminStatus").textContent="Admin: "+user.email;
+ onSnapshot(collection(db,"users"),s=>document.getElementById("usersCount").textContent=s.size);
+ onSnapshot(collection(db,"orders"),s=>{
+  document.getElementById("ordersCount").textContent=s.size;
+  document.getElementById("allOrders").innerHTML=s.docs.map(d=>{
+   const x=d.data();
+   return `<div class="item">${x.email}<br>${x.service}<br>${x.quantity} — ${money(x.price)}<br>${x.status}</div>`;
+  }).join("");
+ });
+ onSnapshot(collection(db,"deposits"),s=>{
+  document.getElementById("depositsCount").textContent=s.size;
+  document.getElementById("allDeposits").innerHTML=s.docs.map(d=>{
+   const x=d.data();
+   return `<div class="item">${x.email}<br>${money(x.amount)}<br>${x.method} — ${x.transactionId}<br>${x.status}</div>`;
+  }).join("");
+ });
 }
-renderPlatforms();renderServices();updateUI();
+renderServices();
 </script>
 </body>
 </html>
