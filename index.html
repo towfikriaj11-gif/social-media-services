@@ -130,12 +130,12 @@ a{color:inherit}
   <label>Target Link</label>
   <input id="target" placeholder="আপনার Page / Profile / Video Link">
   <label>Quantity</label>
-  <input id="quantity" type="number" min="1" value="1000" oninput="calculate()">
+  <input id="quantity" type="number" min="200" value="200" oninput="calculate()">
   <div class="result">
    <div class="muted">Estimated Total</div>
    <div class="price" id="total">৳0</div>
   </div>
-  <p class="muted">প্রতি ১০০০ সার্ভিসের নির্ধারিত মূল্য অনুযায়ী মোট মূল্য হিসাব হবে।</p>
+  <p class="muted">সর্বনিম্ন অর্ডার ২০০। প্রতি ১০০০ সার্ভিসের নির্ধারিত মূল্য অনুযায়ী মোট মূল্য হিসাব হবে।</p>
   <button class="full" onclick="placeOrder()">Submit Order</button>
  </div>
 </section>
@@ -146,7 +146,7 @@ a{color:inherit}
   <p class="muted">Minimum Deposit: ৳50</p>
   <div class="result">
    <b>bKash / Nagad</b><br>
-   Payment Number: 01920691993
+   Payment Number: 01796854817
   </div>
   <label>Amount (BDT)</label>
   <input id="amount" type="number" min="50" placeholder="Enter Amount">
@@ -318,7 +318,7 @@ window.placeOrder=async()=>{
  const selected=services[Number(document.getElementById("service").value)];
  const quantityValue=Number(document.getElementById("quantity").value);
  const link=document.getElementById("target").value.trim();
- if(!selected||quantityValue<1||!link)return alert("সার্ভিস, লিংক ও পরিমাণ দিন");
+ if(!selected||quantityValue<200||!link)return alert("সর্বনিম্ন ২০০ অর্ডার করতে পারবেন। সার্ভিস ও লিংক দিন।");
  const totalValue=quantityValue*selected.price/1000;
  try{
   await addDoc(collection(db,"orders"),{
