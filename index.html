@@ -472,3 +472,308 @@ window.emailLogin=async()=>{
   }
   show("home");
  }catch(e){
+  alert("Login হয়নি: "+e.message);
+ }
+};
+
+window.logout=async()=>{
+ clearSubscriptions();
+ selectedCustomer=null;
+ await signOut(auth);
+ show("home");
+};
+
+onAuthStateChanged(auth,async u=>{
+ clearSubscriptions();
+ user=u;
+ document.getElementById("authBar").textContent=u?"Logged in: "+u.email:"Not Logged In";
+ document.getElementById("guestName").textContent=u?.displayName||"Guest";
+ document.getElementById("homeUser").textContent=u?.displayName||"Guest";
+ document.getElementById("profile").textContent=u?u.email:"Login করুন";
+ if(u){
+  try{
+   await saveUser(u);
+   userUnsub=onSnapshot(doc(db,"users",u.uid),snap=>{
+    const bal=snap.exists()?Number(snap.data().balance||0):0;
+    document.getElementById("homeBalance").textContent=money(bal);
+    document.getElementById("dashBalance").textContent=money(bal);
+   },e=>console.error(e));
+  }catch(e){
+   document.getElementById("authMsg").textContent=e.message;
+  }
+ }else{
+  document.getElementById("homeBalance").textContent=money(0);
+  document.getElementById("dashBalance").textContent=money(0);
+ }
+});
+
+window.placeOrder=async()=>{
+ if(!user)return alert("আগে Login করুন");
+ if(!user.emailVerified)return alert("আগে Gmail Verify করুন");
+ const category=document.getElementById("category").value;
+ const service=getSelectedService();
+ const link=document.getElementById("target").value.trim();
+ if(!service)return alert("একটি সার্ভিস নির্বাচন করুন");
+ if(!link)return alert("সঠিক লিংক দিন");
+ let quantity=1,price=service.price;
+ if(service.unit==="per1000"){
+  quantity=Number(document.getElementById("quantity").value);
+  if(!Number.isInteger(quantity)||quantity<200)
+   return alert("সর্বনিম্ন অর্ডার ২০০");
+  price=service.price*quantity/1000;
+ }
+ if(!Number.isFinite(price)||price<=0)return alert("সার্ভিসের মূল্য সঠিক নয়");
+ try{
+  await addDoc(collection(db,"orders"),{
+   uid:user.uid,email:user.email,name:user.displayName||"",
+   category,service:service.name,link,quantity,price,
+   status:"Pending",createdAt:serverTimestamp()
+  });
+  alert("আপনার Order জমা হয়েছে।");
+  document.getElementById("target").value="";
+  document.getElementById("quantity").value="200";
+  updatePrice();
+  show("dashboard");
+ }catch(e){
+  alert("Order জমা হয়নি: "+e.message);
+ }
+};
+
+window.deposit=async()=>{
+ if(!user)return alert("আগে Login করুন");
+ if(!user.emailVerified)return alert("আগে Gmail Verify করুন");
+ const amount=Number(document.getElementById("amount").value);
+ const phone=document.getElementById("phone").value.trim();
+ const trx=document.getElementById("trx").value.trim();
+ if(!Number.isFinite(amount)||amount<50||!phone||!trx)
+  return alert("কমপক্ষে ৫০ টাকা, Sender Number ও TrxID দিন");
+ try{
+  await addDoc(collection(db,"deposits"),{
+   uid:user.uid,email:user.email,name:user.displayName||"",
+   amount,method:document.getElementById("method").value,
+   phone,transactionId:trx,status:"Pending",
+   createdAt:serverTimestamp()
+  });
+  alert("Deposit Request জমা হয়েছে। যাচাইয়ের পর Admin সিদ্ধান্ত নেবেন।");
+  ["amount","phone","trx"].forEach(id=>document.getElementById(id).value="");
+  show("dashboard");
+ }catch(e){
+  alert("Deposit জমা হয়নি: "+e.message);
+ }
+};
+
+function loadHistory(){
+ if(!user)return;
+ if(unsubOrders)unsubOrders();
+ if(unsubDeposits)unsubDeposits();
+ unsubOrders=onSnapshot(
+  query(collection(db,"orders"),where("uid","==",user.uid)),
+  snap=>{
+   let spend=0;
+   document.getElementById("myOrders").innerHTML=snap.docs.map(d=>{
+    const x=d.data();
+    if(isApproved(x.status))spend+=Number(x.price||0);
+    return `<div class="item"><b>${safe(x.service)}</b><br>
+    Category: ${safe(x.category)}<br>Link: ${safe(x.link||"দেওয়া হয়নি")}<br>
+    Quantity: ${Number(x.quantity||1).toLocaleString("en-US")}<br>
+    Price: ${money(x.price)}<br>Date: ${dateText(x.createdAt)}<br>
+    Status: <span class="status">${safe(x.status)}</span>
+    ${x.rejectionReason?"<br>কারণ: "+safe(x.rejectionReason):""}</div>`;
+   }).join("")||"কোনো অর্ডার নেই";
+   document.getElementById("homeOrders").textContent=snap.size;
+   document.getElementById("homeSpend").textContent=money(spend);
+  },e=>document.getElementById("myOrders").textContent=e.message)
+ );
+ unsubDeposits=onSnapshot(
+  query(collection(db,"deposits"),where("uid","==",user.uid)),
+  snap=>{
+   document.getElementById("myDeposits").innerHTML=snap.docs.map(d=>{
+    const x=d.data();
+    return `<div class="item"><b>${safe(x.method)} — ${money(x.amount)}</b><br>
+    TrxID: ${safe(x.transactionId)}<br>Sender: ${safe(x.phone)}<br>
+    Date: ${dateText(x.createdAt)}<br>
+    Status: <span class="status">${safe(x.status)}</span>
+    ${x.rejectionReason?"<br>Reject Reason: "+safe(x.rejectionReason):""}</div>`;
+   }).join("")||"কোনো Deposit নেই";
+  },e=>document.getElementById("myDeposits").textContent=e.message)
+ );
+}
+
+function loadAdmin(){
+ adminUnsubs.forEach(fn=>fn());
+ adminUnsubs=[];
+ if(!isAdmin()){
+  document.getElementById("adminStatus").textContent=
+   "Admin Access Denied — Verified Admin Gmail দিয়ে Login করুন";
+  return;
+ }
+ document.getElementById("adminStatus").textContent="Verified Admin: "+user.email;
+ adminUnsubs.push(onSnapshot(collection(db,"users"),snap=>{
+  usersCache=snap.docs.map(d=>({id:d.id,...d.data()}));
+  document.getElementById("usersCount").textContent=snap.size;
+  renderCustomers();
+  if(selectedCustomer)renderCustomerDetails();
+ },e=>document.getElementById("allCustomers").textContent=e.message));
+ adminUnsubs.push(onSnapshot(collection(db,"orders"),snap=>{
+  ordersCache=snap.docs.map(d=>({id:d.id,...d.data()}));
+  document.getElementById("ordersCount").textContent=snap.size;
+  renderAllOrders();
+  if(selectedCustomer)renderCustomerDetails();
+ },e=>document.getElementById("allOrders").textContent=e.message));
+ adminUnsubs.push(onSnapshot(collection(db,"deposits"),snap=>{
+  depositsCache=snap.docs.map(d=>({id:d.id,...d.data()}));
+  const pending=depositsCache.filter(x=>isPending(x.status));
+  const approved=depositsCache.filter(x=>isApproved(x.status));
+  document.getElementById("depositsCount").textContent=snap.size;
+  document.getElementById("pendingCount").textContent=pending.length;
+  document.getElementById("approvedTotal").textContent=money(
+   approved.reduce((a,x)=>a+Number(x.amount||0),0)
+  );
+  document.getElementById("pendingTotal").textContent=money(
+   pending.reduce((a,x)=>a+Number(x.amount||0),0)
+  );
+  renderAllDeposits();
+  if(selectedCustomer)renderCustomerDetails();
+ },e=>document.getElementById("allDeposits").textContent=e.message));
+}
+
+function renderCustomers(){
+ document.getElementById("allCustomers").innerHTML=usersCache.map(x=>
+  `<button class="customer ${selectedCustomer===x.id?"selected":""}"
+   onclick="selectCustomer('${x.id}')">
+   <b>${safe(x.name||"নাম দেওয়া নেই")}</b><br>
+   <span class="muted">${safe(x.email)}</span><br>
+   <span class="pill">Balance: ${money(x.balance)}</span>
+  </button>`
+ ).join("")||"কোনো গ্রাহক পাওয়া যায়নি";
+}
+
+window.selectCustomer=id=>{
+ selectedCustomer=id;
+ document.getElementById("customerDetails").style.display="block";
+ renderCustomers();
+ renderCustomerDetails();
+ document.getElementById("customerDetails").scrollIntoView({behavior:"smooth"});
+};
+
+window.closeCustomer=()=>{
+ selectedCustomer=null;
+ document.getElementById("customerDetails").style.display="none";
+ renderCustomers();
+};
+
+function renderCustomerDetails(){
+ const c=usersCache.find(x=>x.id===selectedCustomer);
+ if(!c)return;
+ document.getElementById("customerName").textContent=c.name||"নাম দেওয়া নেই";
+ document.getElementById("customerEmail").textContent=c.email||"";
+ document.getElementById("customerBalance").textContent=money(c.balance);
+ const orders=ordersCache.filter(x=>x.uid===selectedCustomer);
+ document.getElementById("customerOrders").innerHTML=orders.map(x=>
+  `<div class="item"><b>${safe(x.service)}</b><br>
+  Category: ${safe(x.category)}<br>Link: ${safe(x.link||"দেওয়া হয়নি")}<br>
+  Quantity: ${Number(x.quantity||1).toLocaleString("en-US")}<br>
+  Price: ${money(x.price)}<br>Date: ${dateText(x.createdAt)}<br>
+  Status: <span class="status">${safe(x.status)}</span>
+  ${x.rejectionReason?"<br>কারণ: "+safe(x.rejectionReason):""}</div>`
+ ).join("")||"এই গ্রাহকের কোনো অর্ডার নেই";
+ const deposits=depositsCache.filter(x=>x.uid===selectedCustomer);
+ document.getElementById("customerDeposits").innerHTML=deposits.map(x=>
+  `<div class="item"><b>${money(x.amount)} — ${safe(x.method)}</b><br>
+  TrxID: ${safe(x.transactionId)}<br>Sender: ${safe(x.phone)}<br>
+  Date: ${dateText(x.createdAt)}<br>
+  Status: <span class="status">${safe(x.status)}</span>
+  ${x.rejectionReason?"<br>Reject Reason: "+safe(x.rejectionReason):""}</div>`
+ ).join("")||"এই গ্রাহকের কোনো Deposit নেই";
+}
+
+function renderAllOrders(){
+ document.getElementById("allOrders").innerHTML=ordersCache.map(x=>
+  `<div class="item"><b>${safe(x.name||x.email)}</b><br>
+  ${safe(x.email)}<br>${safe(x.service)} — ${safe(x.category)}<br>
+  Link: ${safe(x.link||"দেওয়া হয়নি")}<br>
+  Quantity: ${Number(x.quantity||1).toLocaleString("en-US")}<br>
+  Price: ${money(x.price)}<br>Date: ${dateText(x.createdAt)}<br>
+  Status: <span class="status">${safe(x.status)}</span>
+  ${x.rejectionReason?"<br>কারণ: "+safe(x.rejectionReason):""}
+  ${isPending(x.status)?`
+  <br><button class="approve" onclick="adminDecision('orders','${x.id}','Approved')">✓ Approve</button>
+  <button class="reject" onclick="adminDecision('orders','${x.id}','Rejected')">✕ Reject</button>`:""}
+  </div>`
+ ).join("")||"কোনো অর্ডার নেই";
+}
+
+function renderAllDeposits(){
+ document.getElementById("allDeposits").innerHTML=depositsCache.map(x=>
+  `<div class="item"><b>${safe(x.name||x.email)}</b><br>
+  ${safe(x.email)}<br>Amount: ${money(x.amount)}<br>
+  Method: ${safe(x.method)}<br>TrxID: ${safe(x.transactionId)}<br>
+  Sender: ${safe(x.phone)}<br>Date: ${dateText(x.createdAt)}<br>
+  Status: <span class="status">${safe(x.status)}</span>
+  ${x.rejectionReason?"<br>Reject Reason: "+safe(x.rejectionReason):""}
+  ${isPending(x.status)?`
+  <br><button class="approve" onclick="adminDecision('deposits','${x.id}','Approved')">✓ Approve</button>
+  <button class="reject" onclick="adminDecision('deposits','${x.id}','Rejected')">✕ Reject</button>`:""}
+  </div>`
+ ).join("")||"কোনো Deposit নেই";
+}
+
+window.adminDecision=async(type,id,decision)=>{
+ if(!isAdmin())return alert("Verified Admin access প্রয়োজন");
+ if(!["orders","deposits"].includes(type))return;
+ if(!["Approved","Rejected"].includes(decision))return;
+ let reason="";
+ if(decision==="Rejected"){
+  reason=prompt("Reject করার কারণ লিখুন:");
+  if(reason===null)return;
+  reason=reason.trim();
+  if(!reason)return alert("Reject করার কারণ লিখুন");
+ }
+ if(!confirm(decision==="Approved"?"Request যাচাই করে Approve করতে চান?":"এই Request Reject করতে চান?"))return;
+ try{
+  await runTransaction(db,async tx=>{
+   const itemRef=doc(db,type,id);
+   const itemSnap=await tx.get(itemRef);
+   if(!itemSnap.exists())throw new Error("Request পাওয়া যায়নি");
+   const data=itemSnap.data();
+   if(!isPending(data.status))throw new Error("এই Request ইতিমধ্যে প্রসেস করা হয়েছে");
+   let userRef=null,newBalance=null;
+   if(decision==="Approved"){
+    userRef=doc(db,"users",data.uid);
+    const userSnap=await tx.get(userRef);
+    if(!userSnap.exists())throw new Error("Customer account পাওয়া যায়নি");
+    const oldBalance=Number(userSnap.data().balance||0);
+    if(type==="deposits"){
+     const amount=Number(data.amount);
+     if(!Number.isFinite(amount)||amount<50)throw new Error("Deposit amount সঠিক নয়");
+     newBalance=oldBalance+amount;
+    }
+    if(type==="orders"){
+     const price=Number(data.price);
+     if(!Number.isFinite(price)||price<=0)throw new Error("Order price সঠিক নয়");
+     if(oldBalance<price)throw new Error("Customer-এর পর্যাপ্ত ব্যালেন্স নেই। বর্তমান ব্যালেন্স: "+money(oldBalance));
+     newBalance=oldBalance-price;
+    }
+   }
+   if(decision==="Approved"&&userRef){
+    tx.update(userRef,{balance:newBalance});
+   }
+   tx.update(itemRef,{
+    status:decision,
+    reviewedAt:serverTimestamp(),
+    reviewedBy:user.email,
+    ...(decision==="Rejected"?{rejectionReason:reason}:{})
+   });
+  });
+  alert(decision==="Approved"
+   ?(type==="orders"?"অর্ডার Approved হয়েছে এবং টাকা কেটে নেওয়া হয়েছে।":"Deposit Approved হয়েছে এবং ব্যালেন্স যোগ হয়েছে।")
+   :"Request Reject হয়েছে।");
+ }catch(e){
+  alert("কাজটি সম্পন্ন হয়নি: "+e.message);
+ }
+};
+
+updateServices();
+</script>
+</body>
+</html>
