@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -117,39 +118,21 @@ a{color:inherit}
 <section id="order">
  <div class="card">
   <h2>🛒 Service Request</h2>
+
   <label>Service Category</label>
-  <select id="category">
-   <option>Facebook Support</option>
-   <option>Instagram Support</option>
-   <option>YouTube Support</option>
-   <option>TikTok Support</option>
-   <option>Social Media Design</option>
-   <option>Content Support</option>
-   <option>Account Setup</option>
-   <option>Channel Audit</option>
-   <option>Consultation</option>
+  <select id="category" onchange="updateServices()">
+   <option value="Facebook">Facebook</option>
+   <option value="Instagram">Instagram</option>
+   <option value="YouTube">YouTube</option>
+   <option value="TikTok">TikTok</option>
   </select>
+
   <label>Service</label>
-  <select id="service">
-   <option>Facebook Page Setup</option>
-   <option>Instagram Account Setup</option>
-   <option>YouTube Channel Setup</option>
-   <option>Social Media Post Design</option>
-   <option>Facebook Cover Design</option>
-   <option>YouTube Thumbnail Design</option>
-   <option>Social Media Banner Design</option>
-   <option>Content Writing Support</option>
-   <option>Social Media Caption Writing</option>
-   <option>Content Planning Support</option>
-   <option>Facebook Page Management</option>
-   <option>Instagram Page Management</option>
-   <option>YouTube Channel Audit</option>
-   <option>YouTube Monetization Eligibility Guidance</option>
-   <option>Organic Growth Strategy Consultation</option>
-   <option>Social Media Consultation</option>
-  </select>
-  <label>Target Link (যদি থাকে)</label>
-  <input id="target" placeholder="Page / Profile / Channel Link">
+  <select id="service" onchange="updateTargetLabel()"></select>
+
+  <label id="targetLabel">Facebook Profile / Page Link</label>
+  <input id="target" placeholder="এখানে Facebook Profile / Page Link দিন">
+
   <label>বিস্তারিত লিখুন</label>
   <textarea id="details" placeholder="আপনার কী ধরনের সহায়তা প্রয়োজন লিখুন"></textarea>
   <div class="result">মূল্য: কাজ বুঝে Admin জানাবেন।</div>
@@ -265,13 +248,118 @@ let adminUnsubs=[];
 let usersCache=[],ordersCache=[],depositsCache=[];
 let selectedCustomer=null;
 
+/* ক্যাটাগরি অনুযায়ী সার্ভিস তালিকা */
+const serviceLists={
+ "Facebook":[
+  "Facebook Followers",
+  "Facebook Page Likes",
+  "Facebook Post Likes",
+  "Facebook Monetization Package",
+  "Facebook Views"
+ ],
+ "Instagram":[
+  "Instagram Followers",
+  "Instagram Views"
+ ],
+ "YouTube":[
+  "YouTube Subscribers",
+  "YouTube Views",
+  "YouTube Monetization Package",
+  "YouTube 4000 Hours Watch Time"
+ ],
+ "TikTok":[
+  "TikTok Followers",
+  "TikTok Likes"
+ ]
+};
+
+/* সার্ভিস অনুযায়ী লিংকের নাম */
+const linkSettings={
+ "Facebook Followers":{
+  label:"Facebook Profile / Page Link",
+  placeholder:"এখানে Facebook Profile / Page Link দিন"
+ },
+ "Facebook Page Likes":{
+  label:"Facebook Page Link",
+  placeholder:"এখানে Facebook Page Link দিন"
+ },
+ "Facebook Post Likes":{
+  label:"Facebook Post Link",
+  placeholder:"এখানে Facebook Post Link দিন"
+ },
+ "Facebook Monetization Package":{
+  label:"Facebook Page Link",
+  placeholder:"এখানে Facebook Page Link দিন"
+ },
+ "Facebook Views":{
+  label:"Facebook Video Link",
+  placeholder:"এখানে Facebook Video Link দিন"
+ },
+ "Instagram Followers":{
+  label:"Instagram Profile Link",
+  placeholder:"এখানে Instagram Profile Link দিন"
+ },
+ "Instagram Views":{
+  label:"Instagram Post / Reel Link",
+  placeholder:"এখানে Instagram Post / Reel Link দিন"
+ },
+ "YouTube Subscribers":{
+  label:"YouTube Channel Link",
+  placeholder:"এখানে YouTube Channel Link দিন"
+ },
+ "YouTube Views":{
+  label:"YouTube Video Link",
+  placeholder:"এখানে YouTube Video Link দিন"
+ },
+ "YouTube Monetization Package":{
+  label:"YouTube Channel Link",
+  placeholder:"এখানে YouTube Channel Link দিন"
+ },
+ "YouTube 4000 Hours Watch Time":{
+  label:"YouTube Channel Link",
+  placeholder:"এখানে YouTube Channel Link দিন"
+ },
+ "TikTok Followers":{
+  label:"TikTok Profile Link",
+  placeholder:"এখানে TikTok Profile Link দিন"
+ },
+ "TikTok Likes":{
+  label:"TikTok Video Link",
+  placeholder:"এখানে TikTok Video Link দিন"
+ }
+};
+
+/* ক্যাটাগরি বদলালে শুধু সেই ক্যাটাগরির সার্ভিস দেখাবে */
+window.updateServices=()=>{
+ const category=document.getElementById("category").value;
+ const serviceSelect=document.getElementById("service");
+ const services=serviceLists[category]||[];
+
+ serviceSelect.innerHTML=services.map(s=>
+  `<option value="${s}">${s}</option>`
+ ).join("");
+
+ window.updateTargetLabel();
+};
+
+/* সার্ভিস বদলালে লিংকের নাম ও Placeholder বদলাবে */
+window.updateTargetLabel=()=>{
+ const service=document.getElementById("service").value;
+ const setting=linkSettings[service]||{
+  label:"Target Link (যদি থাকে)",
+  placeholder:"এখানে আপনার Link দিন"
+ };
+
+ document.getElementById("targetLabel").textContent=setting.label;
+ document.getElementById("target").placeholder=setting.placeholder;
+};
+
 const money=n=>"৳"+Number(n||0).toLocaleString("en-US",{maximumFractionDigits:2});
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dateText=t=>{
  if(!t)return "তারিখ পাওয়া যায়নি";
  try{return t.toDate().toLocaleString("bn-BD")}catch(e){return "তারিখ পাওয়া যায়নি"}
 };
-// Firestore-এ Pending/pending—দুই ধরনের Status-ই শনাক্ত করবে।
 const normalizedStatus=s=>String(s??"").trim().toLowerCase();
 const isPending=s=>normalizedStatus(s)==="pending";
 const isApproved=s=>normalizedStatus(s)==="approved";
@@ -370,7 +458,11 @@ window.placeOrder=async()=>{
  const service=document.getElementById("service").value;
  const link=document.getElementById("target").value.trim();
  const details=document.getElementById("details").value.trim();
+
+ if(!service)return alert("একটি Service নির্বাচন করুন");
+ if(!link)return alert("সঠিক Link দিন");
  if(!details)return alert("আপনার কাজের বিস্তারিত লিখুন");
+
  try{
   await addDoc(collection(db,"orders"),{
    uid:user.uid,email:user.email,name:user.displayName||"",
@@ -416,6 +508,7 @@ function loadHistory(){
    if(isApproved(x.status))spend+=Number(x.price||0);
    return `<div class="item"><b>${safe(x.service)}</b><br>
    Category: ${safe(x.category)}<br>
+   Link: ${safe(x.link||"দেওয়া হয়নি")}<br>
    Details: ${safe(x.details)}<br>
    ${x.price? "Price: "+money(x.price):"Price: Admin-এর সঙ্গে আলোচনা সাপেক্ষে"}<br>
    Date: ${dateText(x.createdAt)}<br>
@@ -516,6 +609,7 @@ function renderCustomerDetails(){
  document.getElementById("customerOrders").innerHTML=orders.map(x=>
   `<div class="item"><b>${safe(x.service)}</b><br>
   Category: ${safe(x.category)}<br>
+  Link: ${safe(x.link||"দেওয়া হয়নি")}<br>
   Details: ${safe(x.details)}<br>
   ${x.price?money(x.price):"মূল্য নির্ধারিত হয়নি"}<br>
   Date: ${dateText(x.createdAt)}<br>
@@ -539,8 +633,8 @@ function renderAllOrders(){
   `<div class="item"><b>${safe(x.name||x.email)}</b><br>
   ${safe(x.email)}<br>
   ${safe(x.service)} — ${safe(x.category)}<br>
-  Details: ${safe(x.details)}<br>
   Link: ${safe(x.link||"দেওয়া হয়নি")}<br>
+  Details: ${safe(x.details)}<br>
   ${x.price?money(x.price):"মূল্য নির্ধারিত হয়নি"}<br>
   Date: ${dateText(x.createdAt)}<br>
   Status: <span class="status">${safe(x.status)}</span>
@@ -621,6 +715,9 @@ window.adminDecision=async(type,id,decision)=>{
   alert("কাজটি সম্পন্ন হয়নি: "+e.message);
  }
 };
+
+/* প্রথমে Facebook-এর সার্ভিস দেখাবে */
+updateServices();
 </script>
 </body>
 </html>
